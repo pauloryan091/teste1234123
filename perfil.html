@@ -1,0 +1,2421 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configurações - Agendamento+</title>
+  
+  <!-- Meta tags para PWA e responsividade -->
+  <meta name="theme-color" content="#007bff">
+  <meta name="apple-mobile-web-app-status-bar-style" content="#007bff">
+  <meta name="msapplication-navbutton-color" content="#007bff">
+  
+  <style>
+    /* ========================
+       TEMA CLARO/ESCURO - PADRONIZADO
+    ======================== */
+    :root {
+      --bg-color: #f4f4f4;
+      --text-color: #333;
+      --card-bg: #fff;
+      --primary-color: #007bff;
+      --secondary-color: #6c757d;
+      --success-color: #28a745;
+      --warning-color: #ffc107;
+      --danger-color: #dc3545;
+      --info-color: #17a2b8;
+      --shadow: 0 2px 10px rgba(0,0,0,0.1);
+      --border-radius: 12px;
+      --transition: all 0.3s ease;
+    }
+    
+    [data-theme="dark"] {
+      --bg-color: #1e1e1e;
+      --text-color: #f4f4f4;
+      --card-bg: #2a2a2a;
+      --primary-color: #0d6efd;
+      --secondary-color: #5a6268;
+      --success-color: #218838;
+      --warning-color: #e0a800;
+      --danger-color: #c82333;
+      --info-color: #138496;
+      --shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+
+    /* ========================
+       RESET E BASE RESPONSIVA
+    ======================== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.6;
+      transition: var(--transition);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    /* ========================
+       HEADER RESPONSIVO
+    ======================== */
+    header {
+      background: var(--card-bg);
+      box-shadow: var(--shadow);
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: clamp(1.25rem, 4vw, 1.5rem);
+      color: var(--primary-color);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .nav-link {
+      color: var(--text-color);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+      padding: 0.5rem 0;
+      position: relative;
+    }
+
+    .nav-link:hover {
+      color: var(--primary-color);
+    }
+
+    .nav-link.active {
+      color: var(--primary-color);
+      font-weight: 600;
+    }
+
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background-color: var(--primary-color);
+    }
+
+    .theme-toggle {
+      background: none;
+      border: 2px solid var(--primary-color);
+      color: var(--primary-color);
+      padding: 0.5rem 1rem;
+      border-radius: var(--border-radius);
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      font-size: clamp(0.875rem, 3vw, 1rem);
+      min-width: 80px;
+    }
+
+    .theme-toggle:hover {
+      background: var(--primary-color);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--text-color);
+    }
+
+    /* ========================
+       MAIN CONTENT RESPONSIVO
+    ======================== */
+    .main-content {
+      flex: 1;
+      padding: 2rem 0;
+    }
+
+    .section {
+      background: var(--card-bg);
+      padding: clamp(1.5rem, 4vw, 2rem);
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 1.5rem;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 2rem;
+      font-size: clamp(1.5rem, 5vw, 2rem);
+      color: var(--text-color);
+      font-weight: 700;
+    }
+
+    /* ========================
+       CONFIGURAÇÕES TABS
+    ======================== */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 1rem;
+    }
+
+    [data-theme="dark"] .tabs {
+      border-bottom-color: #444;
+    }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: var(--border-radius);
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      color: var(--text-color);
+      font-size: clamp(0.9rem, 2.5vw, 1rem);
+    }
+
+    .tab-btn:hover {
+      background-color: rgba(0,123,255,0.1);
+    }
+
+    .tab-btn.active {
+      background-color: var(--primary-color);
+      color: white;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* ========================
+       GRID DE CONFIGURAÇÕES
+    ======================== */
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .setting-card {
+      background: var(--card-bg);
+      padding: clamp(1.25rem, 3vw, 1.5rem);
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+      border-left: 5px solid var(--primary-color);
+      transition: transform 0.3s ease;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .setting-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .setting-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .setting-icon {
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      color: var(--primary-color);
+      width: 3rem;
+      text-align: center;
+    }
+
+    .setting-title {
+      font-size: clamp(1.125rem, 3vw, 1.3rem);
+      font-weight: 700;
+      margin: 0;
+      color: var(--text-color);
+    }
+
+    .setting-description {
+      color: var(--secondary-color);
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+      font-size: clamp(0.875rem, 2.5vw, 0.95rem);
+      flex: 1;
+    }
+
+    /* ========================
+       PERFIL DO USUÁRIO
+    ======================== */
+    .profile-header {
+      text-align: center;
+      margin-bottom: 2rem;
+      position: relative;
+    }
+
+    .profile-avatar-container {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 1.5rem;
+    }
+
+    .profile-avatar {
+      width: clamp(100px, 20vw, 120px);
+      height: clamp(100px, 20vw, 120px);
+      border-radius: 50%;
+      background: var(--primary-color);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(2rem, 6vw, 3rem);
+      margin: 0 auto;
+      border: 4px solid var(--card-bg);
+      box-shadow: var(--shadow);
+      object-fit: cover;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 700;
+    }
+
+    .profile-avatar:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+
+    .change-photo-btn {
+      position: absolute;
+      bottom: 0.5rem;
+      right: 0.5rem;
+      width: clamp(2rem, 6vw, 2.25rem);
+      height: clamp(2rem, 6vw, 2.25rem);
+      border-radius: 50%;
+      background: var(--primary-color);
+      color: white;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(0.875rem, 2.5vw, 1rem);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+    }
+
+    .change-photo-btn:hover {
+      background: var(--success-color);
+      transform: scale(1.1);
+    }
+
+    .profile-name {
+      font-size: clamp(1.25rem, 4vw, 1.5rem);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .profile-role {
+      color: var(--secondary-color);
+      font-size: clamp(0.9rem, 2.5vw, 1rem);
+    }
+
+    /* ========================
+       ESTATÍSTICAS DO PERFIL
+    ======================== */
+    .profile-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      padding: clamp(1rem, 3vw, 1.25rem);
+      border-radius: var(--border-radius);
+      text-align: center;
+      border: 1px solid #ddd;
+      box-shadow: var(--shadow);
+    }
+
+    [data-theme="dark"] .stat-card {
+      border-color: #444;
+    }
+
+    .stat-number {
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      font-weight: 700;
+      color: var(--primary-color);
+      margin-bottom: 0.5rem;
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+      color: var(--secondary-color);
+    }
+
+    /* ========================
+       FORMULÁRIOS RESPONSIVOS
+    ======================== */
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: var(--text-color);
+      font-size: clamp(0.9rem, 2.5vw, 1rem);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: clamp(0.75rem, 2.5vw, 0.875rem) 1rem;
+      border-radius: var(--border-radius);
+      border: 2px solid #ddd;
+      font-size: clamp(0.9rem, 2.5vw, 1rem);
+      background: var(--card-bg);
+      color: var(--text-color);
+      transition: border-color 0.3s;
+    }
+
+    [data-theme="dark"] .form-control {
+      border-color: #444;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(0,123,255,0.1);
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    /* ========================
+       SWITCH PERSONALIZADO
+    ======================== */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 60px;
+      height: 34px;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      transition: .4s;
+      border-radius: 34px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 26px;
+      width: 26px;
+      left: 4px;
+      bottom: 4px;
+      background-color: white;
+      transition: .4s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: var(--primary-color);
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(26px);
+    }
+
+    /* ========================
+       BOTÕES PADRONIZADOS
+    ======================== */
+    .btn {
+      background: var(--primary-color);
+      color: white;
+      border: none;
+      padding: clamp(0.875rem, 2.5vw, 1rem);
+      border-radius: var(--border-radius);
+      cursor: pointer;
+      font-size: clamp(0.875rem, 2.5vw, 1rem);
+      font-weight: 600;
+      transition: all 0.3s ease;
+      text-align: center;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 50px;
+    }
+
+    .btn-primary { background-color: var(--primary-color); }
+    .btn-success { background-color: var(--success-color); }
+    .btn-danger { background-color: var(--danger-color); }
+    .btn-warning { 
+      background-color: var(--warning-color); 
+      color: black; 
+    }
+    .btn-secondary { background-color: var(--secondary-color); }
+    .btn-info { background-color: var(--info-color); }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      opacity: 0.9;
+    }
+
+    /* ========================
+       OPÇÕES DE BACKUP
+    ======================== */
+    .backup-options {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .backup-options .btn {
+      flex: 1;
+      min-width: min(100%, 150px);
+    }
+
+    /* ========================
+       STATUS DO BACKUP
+    ======================== */
+    #backupStatus {
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: var(--border-radius);
+      display: none;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    /* ========================
+       MODAL DE FOTO
+    ======================== */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      padding: 1rem;
+    }
+
+    .modal-overlay.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal {
+      background: var(--card-bg);
+      border-radius: var(--border-radius);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      width: 100%;
+      max-width: 500px;
+      padding: clamp(1.5rem, 4vw, 2rem);
+      transform: translateY(-20px);
+      transition: transform 0.3s ease;
+    }
+
+    .modal-overlay.show .modal {
+      transform: translateY(0);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 1rem;
+    }
+
+    [data-theme="dark"] .modal-header {
+      border-bottom-color: #444;
+    }
+
+    .modal-title {
+      font-size: clamp(1.25rem, 4vw, 1.5rem);
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--secondary-color);
+      transition: color 0.3s;
+      width: 2rem;
+      height: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+    }
+
+    .modal-close:hover {
+      color: var(--danger-color);
+      background-color: rgba(0,0,0,0.1);
+    }
+
+    .modal-body {
+      margin-bottom: 1.5rem;
+    }
+
+    .photo-preview {
+      width: clamp(120px, 25vw, 150px);
+      height: clamp(120px, 25vw, 150px);
+      border-radius: 50%;
+      margin: 0 auto 1.5rem;
+      background-color: #f8f9fa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 2px dashed #ddd;
+    }
+
+    [data-theme="dark"] .photo-preview {
+      background-color: #333;
+      border-color: #555;
+    }
+
+    .photo-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .photo-preview-placeholder {
+      color: var(--secondary-color);
+      text-align: center;
+      font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+    }
+
+    .file-input-container {
+      position: relative;
+      margin-bottom: 1rem;
+    }
+
+    .file-input {
+      position: absolute;
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    .file-input-label {
+      display: block;
+      padding: clamp(0.75rem, 2.5vw, 0.875rem) 1.25rem;
+      background-color: var(--primary-color);
+      color: white;
+      border-radius: var(--border-radius);
+      text-align: center;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      font-weight: 600;
+    }
+
+    .file-input-label:hover {
+      background-color: #0069d9;
+    }
+
+    .photo-options {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* ========================
+       FOOTER RESPONSIVO
+    ======================== */
+    .footer {
+      background: var(--card-bg);
+      padding: 2rem 0 1rem;
+      text-align: center;
+      font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+      margin-top: auto;
+      width: 100%;
+      box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .footer-content {
+        grid-template-columns: 1fr auto auto;
+        align-items: center;
+        text-align: left;
+      }
+    }
+
+    .footer-brand {
+      text-align: center;
+    }
+
+    @media (min-width: 768px) {
+      .footer-brand {
+        text-align: left;
+      }
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    @media (min-width: 768px) {
+      .footer-nav {
+        justify-content: flex-start;
+      }
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    @media (min-width: 768px) {
+      .footer-social {
+        justify-content: flex-end;
+      }
+    }
+
+    .footer-nav a,
+    .footer-social a {
+      color: var(--primary-color);
+      text-decoration: none;
+      transition: color 0.3s ease;
+      font-weight: 500;
+    }
+
+    .footer-nav a:hover,
+    .footer-social a:hover {
+      text-decoration: underline;
+      color: #0056b3;
+    }
+
+    .footer-copy {
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #ddd;
+      color: var(--secondary-color);
+    }
+
+    [data-theme="dark"] .footer-copy {
+      border-top-color: #444;
+    }
+
+    /* ========================
+       PRELOADER OTIMIZADO
+    ======================== */
+    #preloader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg-color);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    #preloader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .preloader-logo {
+      font-size: clamp(1.5rem, 8vw, 2.5rem);
+      font-weight: 700;
+      color: var(--primary-color);
+      animation: pulse 1.2s infinite ease-in-out;
+      margin-bottom: 1rem;
+    }
+
+    .preloader-text {
+      color: var(--secondary-color);
+      font-size: clamp(0.9rem, 3vw, 1rem);
+      text-align: center;
+    }
+
+    @keyframes pulse {
+      0%, 100% { 
+        opacity: 0.7; 
+        transform: scale(1); 
+      }
+      50% { 
+        opacity: 1; 
+        transform: scale(1.05); 
+      }
+    }
+
+    /* ========================
+       NOTIFICAÇÕES
+    ======================== */
+    .floating-notification {
+      position: fixed;
+      top: clamp(1.25rem, 4vw, 1.875rem);
+      right: clamp(1.25rem, 4vw, 1.875rem);
+      background: var(--success-color);
+      color: white;
+      padding: clamp(0.75rem, 3vw, 1rem) clamp(1rem, 4vw, 1.25rem);
+      border-radius: var(--border-radius);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      z-index: 1001;
+      animation: slideInRight 0.3s ease;
+      max-width: min(300px, 90vw);
+      font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+    }
+
+    .floating-notification.success {
+      background: var(--success-color);
+    }
+
+    .floating-notification.error {
+      background: var(--danger-color);
+    }
+
+    .floating-notification.info {
+      background: var(--primary-color);
+    }
+
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(100%);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes slideOutRight {
+      from {
+        opacity: 1;
+        transform: translateX(0);
+      }
+      to {
+        opacity: 0;
+        transform: translateX(100%);
+      }
+    }
+
+    /* ========================
+       BREAKPOINTS ESPECÍFICOS
+    ======================== */
+    
+    /* Mobile Small (até 360px) */
+    @media (max-width: 360px) {
+      .container {
+        width: 95%;
+        padding: 0 0.5rem;
+      }
+      
+      .section {
+        padding: 1.25rem;
+        margin-bottom: 1rem;
+      }
+      
+      .settings-grid {
+        gap: 1rem;
+      }
+      
+      .setting-card {
+        padding: 1rem;
+      }
+      
+      .backup-options {
+        flex-direction: column;
+      }
+      
+      .backup-options .btn {
+        width: 100%;
+      }
+      
+      .setting-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.75rem;
+      }
+      
+      .setting-icon {
+        width: auto;
+      }
+      
+      .profile-stats {
+        grid-template-columns: 1fr;
+      }
+      
+      .photo-options {
+        flex-direction: column;
+      }
+      
+      .photo-options .btn {
+        width: 100%;
+      }
+    }
+
+    /* Mobile (até 480px) */
+    @media (max-width: 480px) {
+      .settings-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .backup-options {
+        flex-direction: column;
+      }
+      
+      .backup-options .btn {
+        width: 100%;
+      }
+      
+      .menu-btn {
+        display: block;
+      }
+      
+      .nav-links {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: var(--card-bg);
+        flex-direction: column;
+        padding: 1rem;
+        box-shadow: var(--shadow);
+        transform: translateY(-100%);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+        z-index: 999;
+      }
+      
+      .nav-links.show {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+      }
+      
+      .profile-avatar-container {
+        margin-bottom: 1rem;
+      }
+      
+      .profile-avatar {
+        width: 90px;
+        height: 90px;
+        font-size: 2rem;
+      }
+      
+      .change-photo-btn {
+        width: 1.75rem;
+        height: 1.75rem;
+        font-size: 0.875rem;
+      }
+    }
+
+    /* Tablet (768px a 1024px) */
+    @media (min-width: 768px) and (max-width: 1024px) {
+      .settings-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .profile-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* Desktop (acima de 1024px) */
+    @media (min-width: 1024px) {
+      .settings-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .profile-stats {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    /* Orientação paisagem em mobile */
+    @media (max-width: 768px) and (orientation: landscape) {
+      .main-content {
+        padding: 1rem 0;
+      }
+      
+      .section {
+        margin: 1rem auto;
+      }
+      
+      .settings-grid {
+        gap: 1rem;
+      }
+      
+      .profile-stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+      }
+    }
+
+    /* Alturas específicas para mobile */
+    @media (max-height: 600px) {
+      .main-content {
+        padding: 1rem 0;
+      }
+      
+      .section {
+        margin: 1rem auto;
+      }
+      
+      .profile-header {
+        margin-bottom: 1rem;
+      }
+      
+      .profile-avatar {
+        width: 80px;
+        height: 80px;
+        font-size: 1.75rem;
+      }
+    }
+
+    /* ========================
+       ACESSIBILIDADE
+    ======================== */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Foco visível para acessibilidade */
+    .btn:focus-visible,
+    .form-control:focus-visible,
+    .theme-toggle:focus-visible,
+    .nav-link:focus-visible,
+    .switch:focus-visible,
+    .file-input-label:focus-visible,
+    .modal-close:focus-visible {
+      outline: 3px solid var(--primary-color);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Preloader -->
+<div id="preloader">
+  <div class="preloader-logo">Configurações</div>
+  <div class="preloader-text">Carregando configurações...</div>
+</div>
+
+<header>
+  <div class="container header-content">
+    <a href="index.html" class="logo">Agendamento+</a>
+    <button id="menuBtn" class="menu-btn" aria-label="Abrir menu">☰</button>
+    <nav id="menu" class="nav-links">
+      <a href="dashboard.html" class="nav-link">Dashboard</a>
+      <a href="serviços.html" class="nav-link">Serviços</a>
+      <a href="agendamento.html" class="nav-link">Agendamentos</a>
+      <a href="clientes.html" class="nav-link">Clientes</a>
+      <a href="configuracoes.html" class="nav-link active">Configurações</a>
+    </nav>
+    <button id="themeToggle" class="theme-toggle">🌙 Tema Escuro</button>
+  </div>
+</header>
+
+<main class="main-content container">
+  <section class="section">
+    <h1 class="section-title">Configurações do Sistema</h1>
+    
+    <!-- Tabs de Navegação -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="perfil">Perfil</button>
+      <button class="tab-btn" data-tab="sistema">Sistema</button>
+      <button class="tab-btn" data-tab="negocio">Negócio</button>
+      <button class="tab-btn" data-tab="backup">Backup</button>
+      <button class="tab-btn" data-tab="exportacao">Exportação</button>
+      <button class="tab-btn" data-tab="sobre">Sobre</button>
+    </div>
+    
+    <!-- Conteúdo das Tabs -->
+    
+    <!-- TAB PERFIL -->
+    <div id="perfil" class="tab-content active">
+      <div class="profile-header">
+        <div class="profile-avatar-container">
+          <div id="profileAvatar" class="profile-avatar">U</div>
+          <button class="change-photo-btn" onclick="openPhotoModal()" aria-label="Alterar foto de perfil">
+            Foto
+          </button>
+        </div>
+        <div id="profileName" class="profile-name">Usuário Senac</div>
+        <div class="profile-role">Administrador</div>
+      </div>
+
+      <form id="profileForm">
+        <div class="form-group">
+          <label for="nome" class="form-label">Nome Completo</label>
+          <input type="text" id="nome" class="form-control" value="Usuário Senac" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email" class="form-label">E-mail</label>
+          <input type="email" id="email" class="form-control" value="usuario@senac.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="telefone" class="form-label">Telefone</label>
+          <input type="tel" id="telefone" class="form-control" value="(61) 98582-5956" required>
+        </div>
+
+        <div class="profile-stats">
+          <div class="stat-card">
+            <div class="stat-number">12</div>
+            <div class="stat-label">Agendamentos</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">8</div>
+            <div class="stat-label">Concluídos</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">4</div>
+            <div class="stat-label">Pendentes</div>
+          </div>
+        </div>
+
+        <div class="backup-options">
+          <button type="submit" class="btn btn-primary">Salvar Alterações</button>
+          <button type="button" class="btn btn-secondary" onclick="window.history.back()">Voltar</button>
+        </div>
+      </form>
+    </div>
+    
+    <!-- TAB SISTEMA -->
+    <div id="sistema" class="tab-content">
+      <div class="settings-grid">
+        <!-- Configurações de Aparência -->
+        <div class="setting-card">
+          <div class="setting-header">
+            <div class="setting-icon">🎨</div>
+            <h3 class="setting-title">Aparência</h3>
+          </div>
+          <p class="setting-description">Personalize a aparência do sistema conforme sua preferência.</p>
+          
+          <div class="form-group">
+            <label class="form-label">Tema Escuro</label>
+            <label class="switch">
+              <input type="checkbox" id="darkModeToggle">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="form-group">
+            <label for="primaryColor" class="form-label">Cor Primária</label>
+            <input type="color" id="primaryColor" class="form-control" value="#007bff">
+          </div>
+
+          <button class="btn btn-primary" onclick="salvarAparencia()">Salvar Aparência</button>
+        </div>
+
+        <!-- Configurações de Sistema -->
+        <div class="setting-card">
+          <div class="setting-header">
+            <div class="setting-icon">⚙️</div>
+            <h3 class="setting-title">Configurações do Sistema</h3>
+          </div>
+          <p class="setting-description">Configurações avançadas do sistema e manutenção.</p>
+          
+          <div class="form-group">
+            <label for="notifications" class="form-label">Notificações por Email</label>
+            <label class="switch">
+              <input type="checkbox" id="notifications">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="form-group">
+            <label for="autoLogout" class="form-label">Logout Automático (minutos)</label>
+            <input type="number" id="autoLogout" class="form-control" min="5" max="120" value="30">
+          </div>
+
+          <div class="backup-options">
+            <button class="btn btn-warning" onclick="resetarConfiguracoes()">
+              Resetar Configurações
+            </button>
+            <button class="btn btn-secondary" onclick="limparCache()">
+              Limpar Cache
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- TAB NEGÓCIO -->
+    <div id="negocio" class="tab-content">
+      <div class="settings-grid">
+        <!-- Configurações de Negócio -->
+        <div class="setting-card">
+          <div class="setting-header">
+            <div class="setting-icon">🏢</div>
+            <h3 class="setting-title">Informações do Negócio</h3>
+          </div>
+          <p class="setting-description">Configure as informações básicas do seu estabelecimento.</p>
+          
+          <div class="form-group">
+            <label for="businessName" class="form-label">Nome do Estabelecimento</label>
+            <input type="text" id="businessName" class="form-control" placeholder="Nome do seu negócio">
+          </div>
+
+          <div class="form-group">
+            <label for="businessPhone" class="form-label">Telefone</label>
+            <input type="tel" id="businessPhone" class="form-control" placeholder="(61) 99999-9999">
+          </div>
+
+          <div class="form-group">
+            <label for="businessEmail" class="form-label">Email</label>
+            <input type="email" id="businessEmail" class="form-control" placeholder="contato@negocio.com">
+          </div>
+
+          <div class="form-group">
+            <label for="businessAddress" class="form-label">Endereço</label>
+            <textarea id="businessAddress" class="form-control" placeholder="Endereço completo" rows="3"></textarea>
+          </div>
+
+          <button class="btn btn-primary" onclick="salvarNegocio()">Salvar Informações</button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- TAB BACKUP -->
+    <div id="backup" class="tab-content">
+      <div class="settings-grid">
+        <!-- Backup e Restauração -->
+        <div class="setting-card">
+          <div class="setting-header">
+            <div class="setting-icon">💾</div>
+            <h3 class="setting-title">Backup de Dados</h3>
+          </div>
+          <p class="setting-description">Faça backup dos seus dados ou restaure de um backup anterior.</p>
+          
+          <div class="backup-options">
+            <button class="btn btn-success" onclick="fazerBackup()">Fazer Backup</button>
+            <button class="btn btn-warning" onclick="restaurarBackup()">Restaurar Backup</button>
+          </div>
+
+          <div class="form-group" style="margin-top: 1.5rem;">
+            <label for="autoBackup" class="form-label">Backup Automático</label>
+            <label class="switch">
+              <input type="checkbox" id="autoBackup">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div id="backupStatus" style="margin-top: 1rem; padding: 1rem; border-radius: var(--border-radius); display: none;"></div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- TAB EXPORTAÇÃO -->
+    <div id="exportacao" class="tab-content">
+      <div class="settings-grid">
+        <!-- Exportação de Dados -->
+        <div class="setting-card">
+          <div class="setting-header">
+            <div class="setting-icon">📊</div>
+            <h3 class="setting-title">Exportação de Dados</h3>
+          </div>
+          <p class="setting-description">Exporte relatórios e dados do sistema para análise externa.</p>
+          
+          <div class="backup-options">
+            <button class="btn btn-info" onclick="exportarRelatorioAgendamentos()">
+              Relatório de Agendamentos
+            </button>
+            <button class="btn btn-info" onclick="exportarRelatorioClientes()">
+              Relatório de Clientes
+            </button>
+          </div>
+
+          <div class="backup-options">
+            <button class="btn btn-primary" onclick="exportarDadosCompletos()">
+              Exportar Dados Completos
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- TAB SOBRE -->
+    <div id="sobre" class="tab-content">
+      <div class="settings-grid">
+        <!-- Sobre o Sistema -->
+        <div class="setting-card">
+          <div class="setting-header">
+            <div class="setting-icon">ℹ️</div>
+            <h3 class="setting-title">Sobre o Sistema</h3>
+          </div>
+          <p class="setting-description">Informações sobre a versão e detalhes do sistema.</p>
+          
+          <div class="form-group">
+            <p><strong>Versão:</strong> 2.1.0</p>
+            <p><strong>Desenvolvedor:</strong> Grupo Senac</p>
+            <p><strong>Última Atualização:</strong> 2025</p>
+            <p><strong>Contato:</strong> senacgroup@gmail.com</p>
+          </div>
+
+          <div class="backup-options">
+            <button class="btn btn-primary" onclick="verificarAtualizacoes()">Verificar Atualizações</button>
+            <button class="btn btn-secondary" onclick="verLogs()">Ver Logs do Sistema</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-content">
+    <div class="footer-brand">
+      <a href="#" class="logo">Agendamento+</a>
+      <p>Sistema de Agendamento Online</p>
+    </div>
+    <nav class="footer-nav">
+      <a href="dashboard.html" class="nav-link">Dashboard</a>
+      <a href="serviços.html" class="nav-link">Serviços</a>
+      <a href="agendamento.html" class="nav-link">Agendamentos</a>
+      <a href="clientes.html" class="nav-link">Clientes</a>
+      <a href="configuracoes.html" class="nav-link">Configurações</a>
+    </nav>
+    <div class="footer-social">
+      <a href="https://www.instagram.com/pauloryantomaz/" target="_blank" class="footer-link">Instagram</a>
+      <a href="https://wa.me/5561985825956" target="_blank" class="footer-link">WhatsApp</a>
+    </div>
+  </div>
+  <div class="footer-copy">
+    <p>&copy; 2025 Agendamento+. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<!-- Modal para trocar foto -->
+<div class="modal-overlay" id="photoModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 class="modal-title">Alterar Foto de Perfil</h2>
+      <button class="modal-close" onclick="closePhotoModal()" aria-label="Fechar modal">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="photo-preview" id="photoPreview">
+        <div class="photo-preview-placeholder">Prévia da foto</div>
+      </div>
+      
+      <div class="file-input-container">
+        <input type="file" id="photoInput" class="file-input" accept="image/*" aria-label="Selecionar foto">
+        <label for="photoInput" class="file-input-label">Escolher Foto</label>
+      </div>
+      
+      <div class="photo-options">
+        <button class="btn btn-primary" id="savePhotoBtn" onclick="savePhoto()" disabled>Salvar Foto</button>
+        <button class="btn btn-danger" onclick="removePhoto()">Remover Foto</button>
+        <button class="btn btn-secondary" onclick="closePhotoModal()">Cancelar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// =====================
+// VARIÁVEIS GLOBAIS
+// =====================
+let currentPhotoFile = null;
+
+// =====================
+// TEMA CLARO / ESCURO
+// =====================
+const themeToggle = document.getElementById("themeToggle");
+const currentTheme = localStorage.getItem("theme") || "light";
+document.documentElement.setAttribute("data-theme", currentTheme);
+updateButtonText();
+
+themeToggle.addEventListener("click", () => {
+  const newTheme = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", newTheme);
+  localStorage.setItem("theme", newTheme);
+  updateButtonText();
+});
+
+function updateButtonText() {
+  const theme = document.documentElement.getAttribute("data-theme");
+  themeToggle.textContent = theme === "light" ? "🌙 Tema Escuro" : "☀️ Tema Claro";
+}
+
+// =====================
+// MENU MOBILE
+// =====================
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('menu');
+
+menuBtn.addEventListener('click', () => {
+  navLinks.classList.toggle('show');
+  menuBtn.textContent = navLinks.classList.contains('show') ? '✕' : '☰';
+});
+
+// Fechar menu ao clicar em um link
+document.querySelectorAll('.nav-link').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('show');
+    menuBtn.textContent = '☰';
+  });
+});
+
+// =====================
+// TABS DE NAVEGAÇÃO
+// =====================
+document.querySelectorAll('.tab-btn').forEach(button => {
+  button.addEventListener('click', () => {
+    // Remove active class de todos os botões e conteúdos
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+    
+    // Adiciona active class ao botão clicado
+    button.classList.add('active');
+    
+    // Mostra o conteúdo correspondente
+    const tabId = button.getAttribute('data-tab');
+    document.getElementById(tabId).classList.add('active');
+  });
+});
+
+// =====================
+// PRELOADER - 3 SEGUNDOS
+// =====================
+window.addEventListener("load", () => {
+  const preloader = document.getElementById("preloader");
+  
+  // Garantir que o preloader fique pelo menos 1.5 segundos
+  const minLoadTime = 1500;
+  const loadStart = Date.now();
+  
+  setTimeout(() => {
+    const loadTime = Date.now() - loadStart;
+    const remainingTime = Math.max(3000 - loadTime, 0);
+    
+    setTimeout(() => {
+      preloader.classList.add("hidden");
+      
+      // Remover completamente do DOM após animação
+      setTimeout(() => {
+        preloader.remove();
+      }, 300);
+    }, remainingTime);
+  }, minLoadTime);
+});
+
+// =====================
+// CARREGAR CONFIGURAÇÕES
+// =====================
+function carregarConfiguracoes() {
+  const configuracoes = JSON.parse(localStorage.getItem('configuracoes')) || {};
+  
+  // Aparência
+  document.getElementById('darkModeToggle').checked = configuracoes.darkMode || false;
+  document.getElementById('primaryColor').value = configuracoes.primaryColor || '#007bff';
+  
+  // Negócio
+  document.getElementById('businessName').value = configuracoes.businessName || '';
+  document.getElementById('businessPhone').value = configuracoes.businessPhone || '';
+  document.getElementById('businessEmail').value = configuracoes.businessEmail || '';
+  document.getElementById('businessAddress').value = configuracoes.businessAddress || '';
+  
+  // Backup
+  document.getElementById('autoBackup').checked = configuracoes.autoBackup || false;
+  
+  // Sistema
+  document.getElementById('notifications').checked = configuracoes.notifications || false;
+  document.getElementById('autoLogout').value = configuracoes.autoLogout || 30;
+}
+
+// =====================
+// FUNÇÕES DE CONFIGURAÇÃO
+// =====================
+window.salvarAparencia = () => {
+  const configuracoes = JSON.parse(localStorage.getItem('configuracoes')) || {};
+  configuracoes.darkMode = document.getElementById('darkModeToggle').checked;
+  configuracoes.primaryColor = document.getElementById('primaryColor').value;
+  
+  localStorage.setItem('configuracoes', JSON.stringify(configuracoes));
+  
+  // Aplicar tema imediatamente
+  if (configuracoes.darkMode) {
+    document.documentElement.setAttribute("data-theme", "dark");
+  } else {
+    document.documentElement.setAttribute("data-theme", "light");
+  }
+  
+  updateButtonText();
+  mostrarNotificacao('Configurações de aparência salvas com sucesso!', 'success');
+};
+
+window.salvarNegocio = () => {
+  const configuracoes = JSON.parse(localStorage.getItem('configuracoes')) || {};
+  configuracoes.businessName = document.getElementById('businessName').value;
+  configuracoes.businessPhone = document.getElementById('businessPhone').value;
+  configuracoes.businessEmail = document.getElementById('businessEmail').value;
+  configuracoes.businessAddress = document.getElementById('businessAddress').value;
+  
+  localStorage.setItem('configuracoes', JSON.stringify(configuracoes));
+  mostrarNotificacao('Informações do negócio salvas com sucesso!', 'success');
+};
+
+// =====================
+// BACKUP E RESTAURAÇÃO
+// =====================
+window.fazerBackup = () => {
+  const backup = {
+    agendamentos: JSON.parse(localStorage.getItem('agendamentos')) || [],
+    clientes: JSON.parse(localStorage.getItem('clientes')) || [],
+    servicos: JSON.parse(localStorage.getItem('servicos')) || [],
+    configuracoes: JSON.parse(localStorage.getItem('configuracoes')) || {},
+    usuarios: JSON.parse(localStorage.getItem('usuarios')) || [],
+    dataBackup: new Date().toISOString()
+  };
+
+  const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `backup-agendamento-plus-${new Date().toISOString().split('T')[0]}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+
+  const status = document.getElementById('backupStatus');
+  status.style.display = 'block';
+  status.style.backgroundColor = 'var(--success-color)';
+  status.style.color = 'white';
+  status.textContent = 'Backup realizado com sucesso!';
+  
+  setTimeout(() => {
+    status.style.display = 'none';
+  }, 5000);
+};
+
+window.restaurarBackup = () => {
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = '.json';
+  
+  input.onchange = e => {
+    const file = e.target.files[0];
+    const reader = new FileReader();
+    
+    reader.onload = event => {
+      try {
+        const backup = JSON.parse(event.target.result);
+        
+        if (confirm('Tem certeza que deseja restaurar este backup? Todos os dados atuais serão substituídos.')) {
+          localStorage.setItem('agendamentos', JSON.stringify(backup.agendamentos || []));
+          localStorage.setItem('clientes', JSON.stringify(backup.clientes || []));
+          localStorage.setItem('servicos', JSON.stringify(backup.servicos || []));
+          localStorage.setItem('configuracoes', JSON.stringify(backup.configuracoes || {}));
+          localStorage.setItem('usuarios', JSON.stringify(backup.usuarios || []));
+          
+          mostrarNotificacao('Backup restaurado com sucesso! A página será recarregada.', 'success');
+          setTimeout(() => location.reload(), 1500);
+        }
+      } catch (error) {
+        mostrarNotificacao('Erro ao restaurar backup: Arquivo inválido.', 'error');
+      }
+    };
+    
+    reader.readAsText(file);
+  };
+  
+  input.click();
+};
+
+// =====================
+// EXPORTAÇÃO DE RELATÓRIOS
+// =====================
+window.exportarRelatorioAgendamentos = () => {
+  const agendamentos = JSON.parse(localStorage.getItem('agendamentos')) || [];
+  
+  if (agendamentos.length === 0) {
+    mostrarNotificacao('Não há agendamentos para exportar.', 'error');
+    return;
+  }
+  
+  const relatorio = {
+    tipo: 'Relatório de Agendamentos',
+    dataExportacao: new Date().toISOString(),
+    totalAgendamentos: agendamentos.length,
+    agendamentos: agendamentos
+  };
+
+  const blob = new Blob([JSON.stringify(relatorio, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `relatorio-agendamentos-${new Date().toISOString().split('T')[0]}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  
+  mostrarNotificacao('Relatório de agendamentos exportado com sucesso!', 'success');
+};
+
+window.exportarRelatorioClientes = () => {
+  const clientes = JSON.parse(localStorage.getItem('clientes')) || [];
+  
+  if (clientes.length === 0) {
+    mostrarNotificacao('Não há clientes para exportar.', 'error');
+    return;
+  }
+  
+  const relatorio = {
+    tipo: 'Relatório de Clientes',
+    dataExportacao: new Date().toISOString(),
+    totalClientes: clientes.length,
+    clientes: clientes
+  };
+
+  const blob = new Blob([JSON.stringify(relatorio, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `relatorio-clientes-${new Date().toISOString().split('T')[0]}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  
+  mostrarNotificacao('Relatório de clientes exportado com sucesso!', 'success');
+};
+
+window.exportarDadosCompletos = () => {
+  const dados = {
+    agendamentos: JSON.parse(localStorage.getItem('agendamentos')) || [],
+    clientes: JSON.parse(localStorage.getItem('clientes')) || [],
+    servicos: JSON.parse(localStorage.getItem('servicos')) || [],
+    configuracoes: JSON.parse(localStorage.getItem('configuracoes')) || {},
+    usuarios: JSON.parse(localStorage.getItem('usuarios')) || [],
+    dataExportacao: new Date().toISOString()
+  };
+
+  const blob = new Blob([JSON.stringify(dados, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `dados-completos-agendamento-plus-${new Date().toISOString().split('T')[0]}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  
+  mostrarNotificacao('Dados completos exportados com sucesso!', 'success');
+};
+
+// =====================
+// FUNÇÕES DE SISTEMA
+// =====================
+window.resetarConfiguracoes = () => {
+  if (confirm('Tem certeza que deseja resetar todas as configurações para os padrões de fábrica?')) {
+    localStorage.removeItem('configuracoes');
+    mostrarNotificacao('Configurações resetadas com sucesso! A página será recarregada.', 'success');
+    setTimeout(() => location.reload(), 1500);
+  }
+};
+
+window.limparCache = () => {
+  if (confirm('Deseja limpar o cache do sistema?')) {
+    // Limpar apenas dados temporários, mantendo agendamentos, clientes, etc.
+    localStorage.removeItem('cache');
+    mostrarNotificacao('Cache limpo com sucesso!', 'success');
+  }
+};
+
+// =====================
+// FUNÇÕES ADICIONAIS
+// =====================
+window.verificarAtualizacoes = () => {
+  mostrarNotificacao('Seu sistema está atualizado com a versão mais recente (v2.1.0)', 'info');
+};
+
+window.verLogs = () => {
+  mostrarNotificacao('Funcionalidade de logs em desenvolvimento...', 'info');
+};
+
+// =====================
+// FORMULÁRIO DE PERFIL
+// =====================
+document.getElementById("profileForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+  
+  const nome = document.getElementById('nome').value;
+  const email = document.getElementById('email').value;
+  const telefone = document.getElementById('telefone').value;
+  
+  // Atualizar nome no perfil
+  document.getElementById('profileName').textContent = nome;
+  
+  // Salvar dados no localStorage
+  const userData = {
+    nome: nome,
+    email: email,
+    telefone: telefone,
+    foto: localStorage.getItem('profilePhoto')
+  };
+  
+  localStorage.setItem('userProfile', JSON.stringify(userData));
+  
+  mostrarNotificacao('Perfil atualizado com sucesso!', 'success');
+});
+
+// =====================
+// SISTEMA DE FOTO DE PERFIL
+// =====================
+function openPhotoModal() {
+  document.getElementById('photoModal').classList.add('show');
+}
+
+function closePhotoModal() {
+  document.getElementById('photoModal').classList.remove('show');
+  resetPhotoModal();
+}
+
+function resetPhotoModal() {
+  const preview = document.getElementById('photoPreview');
+  preview.innerHTML = '<div class="photo-preview-placeholder">Prévia da foto</div>';
+  document.getElementById('photoInput').value = '';
+  document.getElementById('savePhotoBtn').disabled = true;
+  currentPhotoFile = null;
+}
+
+// Configurar o input de arquivo
+document.getElementById('photoInput').addEventListener('change', function(e) {
+  const file = e.target.files[0];
+  if (file) {
+    // Verificar se é uma imagem
+    if (!file.type.match('image.*')) {
+      mostrarNotificacao('Por favor, selecione apenas arquivos de imagem.', 'error');
+      return;
+    }
+    
+    // Verificar tamanho do arquivo (máximo 5MB)
+    if (file.size > 5 * 1024 * 1024) {
+      mostrarNotificacao('A imagem deve ter no máximo 5MB.', 'error');
+      return;
+    }
+    
+    currentPhotoFile = file;
+    
+    // Mostrar prévia
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const preview = document.getElementById('photoPreview');
+      preview.innerHTML = `<img src="${e.target.result}" alt="Prévia da foto de perfil">`;
+      document.getElementById('savePhotoBtn').disabled = false;
+    };
+    reader.readAsDataURL(file);
+  }
+});
+
+function savePhoto() {
+  if (!currentPhotoFile) {
+    mostrarNotificacao('Nenhuma foto selecionada.', 'error');
+    return;
+  }
+  
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    // Salvar no localStorage
+    localStorage.setItem('profilePhoto', e.target.result);
+    
+    // Atualizar a foto no perfil
+    const avatar = document.getElementById('profileAvatar');
+    avatar.innerHTML = '';
+    avatar.style.backgroundImage = `url(${e.target.result})`;
+    avatar.style.backgroundSize = 'cover';
+    avatar.style.backgroundPosition = 'center';
+    
+    // Fechar modal e mostrar notificação
+    closePhotoModal();
+    mostrarNotificacao('Foto de perfil atualizada com sucesso!', 'success');
+  };
+  reader.readAsDataURL(currentPhotoFile);
+}
+
+function removePhoto() {
+  // Remover foto do localStorage
+  localStorage.removeItem('profilePhoto');
+  
+  // Atualizar a foto no perfil para a inicial
+  const avatar = document.getElementById('profileAvatar');
+  avatar.style.backgroundImage = '';
+  avatar.innerHTML = 'U';
+  avatar.style.backgroundColor = '';
+  avatar.style.display = 'flex';
+  
+  // Fechar modal e mostrar notificação
+  closePhotoModal();
+  mostrarNotificacao('Foto de perfil removida.', 'info');
+}
+
+// Carregar dados do perfil ao iniciar
+function loadProfileData() {
+  const savedData = localStorage.getItem('userProfile');
+  const savedPhoto = localStorage.getItem('profilePhoto');
+  
+  if (savedData) {
+    const userData = JSON.parse(savedData);
+    document.getElementById('nome').value = userData.nome || 'Usuário Senac';
+    document.getElementById('email').value = userData.email || 'usuario@senac.com';
+    document.getElementById('telefone').value = userData.telefone || '(61) 98582-5956';
+    document.getElementById('profileName').textContent = userData.nome || 'Usuário Senac';
+  }
+  
+  if (savedPhoto) {
+    const avatar = document.getElementById('profileAvatar');
+    avatar.innerHTML = '';
+    avatar.style.backgroundImage = `url(${savedPhoto})`;
+    avatar.style.backgroundSize = 'cover';
+    avatar.style.backgroundPosition = 'center';
+  }
+}
+
+// Função para mostrar notificações
+function mostrarNotificacao(mensagem, tipo = 'info') {
+  // Remove notificação anterior se existir
+  const notificacaoAnterior = document.querySelector('.floating-notification');
+  if (notificacaoAnterior) {
+    notificacaoAnterior.remove();
+  }
+  
+  const notification = document.createElement('div');
+  notification.className = `floating-notification ${tipo}`;
+  notification.textContent = mensagem;
+  
+  document.body.appendChild(notification);
+  
+  setTimeout(() => {
+    notification.style.animation = 'slideOutRight 0.3s ease';
+    setTimeout(() => notification.remove(), 300);
+  }, 3000);
+}
+
+// Fechar modal ao clicar fora
+document.getElementById('photoModal').addEventListener('click', function(e) {
+  if (e.target === this) {
+    closePhotoModal();
+  }
+});
+
+// Formatação do telefone
+document.getElementById('telefone').addEventListener('input', function(e) {
+  let value = e.target.value.replace(/\D/g, '');
+  if (value.length > 11) value = value.substring(0, 11);
+  
+  if (value.length > 10) {
+    value = value.replace(/^(\d{2})(\d{5})(\d{4})/, '($1) $2-$3');
+  } else if (value.length > 6) {
+    value = value.replace(/^(\d{2})(\d{4})(\d{0,4})/, '($1) $2-$3');
+  } else if (value.length > 2) {
+    value = value.replace(/^(\d{2})(\d{0,5})/, '($1) $2');
+  } else if (value.length > 0) {
+    value = value.replace(/^(\d{0,2})/, '($1');
+  }
+  
+  e.target.value = value;
+});
+
+// Formatação do telefone do negócio
+document.getElementById('businessPhone').addEventListener('input', function(e) {
+  let value = e.target.value.replace(/\D/g, '');
+  if (value.length > 11) value = value.substring(0, 11);
+  
+  if (value.length > 10) {
+    value = value.replace(/^(\d{2})(\d{5})(\d{4})/, '($1) $2-$3');
+  } else if (value.length > 6) {
+    value = value.replace(/^(\d{2})(\d{4})(\d{0,4})/, '($1) $2-$3');
+  } else if (value.length > 2) {
+    value = value.replace(/^(\d{2})(\d{0,5})/, '($1) $2');
+  } else if (value.length > 0) {
+    value = value.replace(/^(\d{0,2})/, '($1');
+  }
+  
+  e.target.value = value;
+});
+
+// Salvar configurações do sistema
+window.salvarConfiguracoesSistema = () => {
+  const configuracoes = JSON.parse(localStorage.getItem('configuracoes')) || {};
+  configuracoes.notifications = document.getElementById('notifications').checked;
+  configuracoes.autoLogout = document.getElementById('autoLogout').value;
+  
+  localStorage.setItem('configuracoes', JSON.stringify(configuracoes));
+  mostrarNotificacao('Configurações do sistema salvas com sucesso!', 'success');
+};
+
+// Adicionar evento de salvar para configurações do sistema
+document.querySelector('#sistema .btn-primary').addEventListener('click', window.salvarConfiguracoesSistema);
+
+// Carregar configurações ao iniciar
+window.addEventListener('load', function() {
+  loadProfileData();
+  carregarConfiguracoes();
+});
+// SCRIPT CORRIGIDO PARA CONFIGURAÇÕES
+document.addEventListener('DOMContentLoaded', function() {
+    const loadingOverlay = document.getElementById('loadingOverlay');
+
+    function mostrarLoading(mostrar = true) {
+        if (loadingOverlay) {
+            loadingOverlay.style.display = mostrar ? 'flex' : 'none';
+        }
+    }
+
+    function mostrarMensagem(mensagem, tipo = 'success') {
+        const alertClass = tipo === 'success' ? 'alert-success' : 'alert-error';
+        const alertDiv = document.createElement('div');
+        alertDiv.className = `alert ${alertClass}`;
+        alertDiv.textContent = mensagem;
+        
+        const mainContent = document.querySelector('.main-content');
+        if (mainContent) {
+            mainContent.insertBefore(alertDiv, mainContent.firstChild);
+        }
+        
+        setTimeout(() => {
+            alertDiv.remove();
+        }, 5000);
+    }
+
+    async function apiRequest(url, options = {}) {
+        try {
+            const response = await fetch(url, {
+                credentials: 'include',
+                headers: {
+                    'Content-Type': 'application/json',
+                    ...options.headers
+                },
+                ...options
+            });
+
+            if (response.status === 401) {
+                window.location.href = 'index.html';
+                return null;
+            }
+
+            return await response.json();
+        } catch (error) {
+            console.error('Erro na requisição:', error);
+            mostrarMensagem('Erro de conexão com o servidor', 'error');
+            return null;
+        }
+    }
+
+    async function carregarConfiguracoes() {
+        mostrarLoading(true);
+        
+        try {
+            const data = await apiRequest('/api/configuracoes');
+            
+            if (data && data.success) {
+                preencherConfiguracoes(data.configuracoes);
+            } else {
+                mostrarMensagem('Erro ao carregar configurações', 'error');
+            }
+        } catch (error) {
+            console.error('Erro:', error);
+            mostrarMensagem('Erro ao carregar configurações', 'error');
+        } finally {
+            mostrarLoading(false);
+        }
+    }
+
+    function preencherConfiguracoes(configs) {
+        // Configurações da Empresa
+        if (document.getElementById('empresaNome')) {
+            document.getElementById('empresaNome').value = configs.empresa_nome || '';
+        }
+        if (document.getElementById('empresaTelefone')) {
+            document.getElementById('empresaTelefone').value = configs.empresa_telefone || '';
+        }
+        if (document.getElementById('empresaEmail')) {
+            document.getElementById('empresaEmail').value = configs.empresa_email || '';
+        }
+        if (document.getElementById('empresaEndereco')) {
+            document.getElementById('empresaEndereco').value = configs.empresa_endereco || '';
+        }
+
+        // Configurações de Aparência
+        const temaEscuroToggle = document.getElementById('temaEscuroToggle');
+        if (temaEscuroToggle) {
+            temaEscuroToggle.checked = configs.tema_escuro === 'true';
+        }
+
+        // Configurações do Sistema
+        if (document.getElementById('corPrimaria')) {
+            document.getElementById('corPrimaria').value = configs.cor_primaria || '#007bff';
+        }
+    }
+
+    async function salvarConfiguracoes() {
+        const configuracoesData = {
+            empresa_nome: document.getElementById('empresaNome').value,
+            empresa_telefone: document.getElementById('empresaTelefone').value,
+            empresa_email: document.getElementById('empresaEmail').value,
+            empresa_endereco: document.getElementById('empresaEndereco').value,
+            tema_escuro: document.getElementById('temaEscuroToggle').checked.toString(),
+            cor_primaria: document.getElementById('corPrimaria').value
+        };
+
+        mostrarLoading(true);
+
+        try {
+            const result = await apiRequest('/api/configuracoes', {
+                method: 'POST',
+                body: JSON.stringify(configuracoesData)
+            });
+
+            if (result && result.success) {
+                mostrarMensagem('Configurações salvas com sucesso!');
+                // Aplicar tema imediatamente
+                aplicarTema(configuracoesData.tema_escuro === 'true');
+            } else {
+                mostrarMensagem('Erro ao salvar configurações', 'error');
+            }
+        } catch (error) {
+            console.error('Erro:', error);
+            mostrarMensagem('Erro ao salvar configurações', 'error');
+        } finally {
+            mostrarLoading(false);
+        }
+    }
+
+    function aplicarTema(temaEscuro) {
+        if (temaEscuro) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+            document.documentElement.removeAttribute('data-theme');
+        }
+    }
+
+    window.salvarConfiguracoesEmpresa = () => {
+        salvarConfiguracoes();
+    };
+
+    window.salvarConfiguracoesAparencia = () => {
+        salvarConfiguracoes();
+    };
+
+    window.salvarConfiguracoesSistema = () => {
+        salvarConfiguracoes();
+    };
+
+    window.resetarConfiguracoes = async () => {
+        if (confirm('Tem certeza que deseja resetar todas as configurações para os padrões de fábrica?')) {
+            mostrarLoading(true);
+
+            try {
+                const configuracoesPadrao = {
+                    empresa_nome: 'Meu Estabelecimento',
+                    empresa_telefone: '(61) 99999-9999',
+                    empresa_email: 'contato@empresa.com',
+                    empresa_endereco: 'Endereço completo aqui',
+                    tema_escuro: 'false',
+                    cor_primaria: '#007bff'
+                };
+
+                const result = await apiRequest('/api/configuracoes', {
+                    method: 'POST',
+                    body: JSON.stringify(configuracoesPadrao)
+                });
+
+                if (result && result.success) {
+                    mostrarMensagem('Configurações resetadas com sucesso!');
+                    carregarConfiguracoes();
+                    aplicarTema(false);
+                } else {
+                    mostrarMensagem('Erro ao resetar configurações', 'error');
+                }
+            } catch (error) {
+                console.error('Erro:', error);
+                mostrarMensagem('Erro ao resetar configurações', 'error');
+            } finally {
+                mostrarLoading(false);
+            }
+        }
+    };
+
+    // Navegação entre abas
+    window.mostrarAba = (abaId) => {
+        // Esconder todas as abas
+        const abas = document.querySelectorAll('.aba-conteudo');
+        abas.forEach(aba => {
+            aba.style.display = 'none';
+        });
+
+        // Remover classe ativa de todos os botões
+        const botoes = document.querySelectorAll('.tab-btn');
+        botoes.forEach(botao => {
+            botao.classList.remove('active');
+        });
+
+        // Mostrar aba selecionada e ativar botão
+        const abaSelecionada = document.getElementById(abaId);
+        if (abaSelecionada) {
+            abaSelecionada.style.display = 'block';
+        }
+
+        event.currentTarget.classList.add('active');
+    };
+
+    // Preloader
+    window.addEventListener('load', () => {
+        const preloader = document.getElementById("preloader");
+        if (preloader) {
+            setTimeout(() => {
+                preloader.classList.add("hidden");
+                setTimeout(() => {
+                    if (preloader.parentNode) {
+                        preloader.remove();
+                    }
+                }, 300);
+            }, 1000);
+        }
+    });
+
+    // Inicialização
+    async function inicializar() {
+        await carregarConfiguracoes();
+        
+        // Configurar evento do toggle do tema
+        const temaToggle = document.getElementById('temaEscuroToggle');
+        if (temaToggle) {
+            temaToggle.addEventListener('change', () => {
+                aplicarTema(temaToggle.checked);
+            });
+        }
+    }
+
+    inicializar();
+});
+// SCRIPT CORRIGIDO PARA PERFIL
+document.addEventListener('DOMContentLoaded', function() {
+    const loadingOverlay = document.getElementById('loadingOverlay');
+    const modalFoto = document.getElementById('modalFoto');
+
+    function mostrarLoading(mostrar = true) {
+        if (loadingOverlay) {
+            loadingOverlay.style.display = mostrar ? 'flex' : 'none';
+        }
+    }
+
+    function mostrarMensagem(mensagem, tipo = 'success') {
+        const alertClass = tipo === 'success' ? 'alert-success' : 'alert-error';
+        const alertDiv = document.createElement('div');
+        alertDiv.className = `alert ${alertClass}`;
+        alertDiv.textContent = mensagem;
+        
+        const mainContent = document.querySelector('.main-content');
+        if (mainContent) {
+            mainContent.insertBefore(alertDiv, mainContent.firstChild);
+        }
+        
+        setTimeout(() => {
+            alertDiv.remove();
+        }, 5000);
+    }
+
+    async function apiRequest(url, options = {}) {
+        try {
+            const response = await fetch(url, {
+                credentials: 'include',
+                headers: {
+                    'Content-Type': 'application/json',
+                    ...options.headers
+                },
+                ...options
+            });
+
+            if (response.status === 401) {
+                window.location.href = 'index.html';
+                return null;
+            }
+
+            return await response.json();
+        } catch (error) {
+            console.error('Erro na requisição:', error);
+            mostrarMensagem('Erro de conexão com o servidor', 'error');
+            return null;
+        }
+    }
+
+    async function carregarPerfil() {
+        mostrarLoading(true);
+        
+        try {
+            // Usar ID 1 como padrão (admin)
+            const data = await apiRequest('/api/perfil?usuario_id=1');
+            
+            if (data && data.success) {
+                preencherPerfil(data.usuario);
+            } else {
+                mostrarMensagem('Erro ao carregar perfil', 'error');
+            }
+        } catch (error) {
+            console.error('Erro:', error);
+            mostrarMensagem('Erro ao carregar perfil', 'error');
+        } finally {
+            mostrarLoading(false);
+        }
+    }
+
+    function preencherPerfil(usuario) {
+        if (document.getElementById('nomeUsuario')) {
+            document.getElementById('nomeUsuario').textContent = usuario.nome;
+        }
+        if (document.getElementById('emailUsuario')) {
+            document.getElementById('emailUsuario').textContent = usuario.email;
+        }
+        if (document.getElementById('tipoUsuario')) {
+            document.getElementById('tipoUsuario').textContent = usuario.tipo || 'Administrador';
+        }
+        if (document.getElementById('dataCadastro')) {
+            const data = new Date(usuario.data_cadastro);
+            document.getElementById('dataCadastro').textContent = data.toLocaleDateString('pt-BR');
+        }
+
+        // Formulário de edição
+        if (document.getElementById('nome')) {
+            document.getElementById('nome').value = usuario.nome;
+        }
+        if (document.getElementById('email')) {
+            document.getElementById('email').value = usuario.email;
+        }
+        if (document.getElementById('telefone')) {
+            document.getElementById('telefone').value = usuario.telefone || '';
+        }
+    }
+
+    async function salvarPerfil() {
+        const perfilData = {
+            nome: document.getElementById('nome').value.trim(),
+            telefone: document.getElementById('telefone').value.trim(),
+            usuario_id: 1 // ID fixo para admin
+        };
+
+        if (!perfilData.nome) {
+            mostrarMensagem('Nome é obrigatório', 'error');
+            return;
+        }
+
+        mostrarLoading(true);
+
+        try {
+            const result = await apiRequest('/api/perfil', {
+                method: 'PUT',
+                body: JSON.stringify(perfilData)
+            });
+
+            if (result && result.success) {
+                mostrarMensagem('Perfil atualizado com sucesso!');
+                carregarPerfil(); // Recarregar dados
+            } else {
+                mostrarMensagem('Erro ao atualizar perfil', 'error');
+            }
+        } catch (error) {
+            console.error('Erro:', error);
+            mostrarMensagem('Erro ao atualizar perfil', 'error');
+        } finally {
+            mostrarLoading(false);
+        }
+    }
+
+    window.salvarPerfil = (event) => {
+        if (event) event.preventDefault();
+        salvarPerfil();
+        return false;
+    };
+
+    window.openPhotoModal = () => {
+        if (modalFoto) {
+            modalFoto.style.display = 'flex';
+        }
+    };
+
+    window.closePhotoModal = () => {
+        if (modalFoto) {
+            modalFoto.style.display = 'none';
+            // Limpar input de arquivo
+            const photoInput = document.getElementById('photoInput');
+            if (photoInput) {
+                photoInput.value = '';
+            }
+        }
+    };
+
+    window.savePhoto = () => {
+        const photoInput = document.getElementById('photoInput');
+        if (!photoInput || !photoInput.files[0]) {
+            mostrarMensagem('Selecione uma foto', 'error');
+            return;
+        }
+
+        // Simular upload (em um sistema real, enviaria para o backend)
+        mostrarLoading(true);
+        setTimeout(() => {
+            mostrarLoading(false);
+            mostrarMensagem('Foto atualizada com sucesso!');
+            closePhotoModal();
+        }, 1500);
+    };
+
+    window.alterarSenha = () => {
+        const senhaAtual = prompt('Digite sua senha atual:');
+        if (!senhaAtual) return;
+
+        const novaSenha = prompt('Digite a nova senha:');
+        if (!novaSenha) return;
+
+        const confirmarSenha = prompt('Confirme a nova senha:');
+        if (!confirmarSenha) return;
+
+        if (novaSenha !== confirmarSenha) {
+            mostrarMensagem('As senhas não coincidem', 'error');
+            return;
+        }
+
+        if (novaSenha.length < 6) {
+            mostrarMensagem('A senha deve ter pelo menos 6 caracteres', 'error');
+            return;
+        }
+
+        // Em um sistema real, enviaria para o backend
+        mostrarMensagem('Senha alterada com sucesso!');
+    };
+
+    // Event listeners para modais
+    if (modalFoto) {
+        modalFoto.addEventListener('click', (e) => {
+            if (e.target === modalFoto) {
+                closePhotoModal();
+            }
+        });
+    }
+
+    // Preloader
+    window.addEventListener('load', () => {
+        const preloader = document.getElementById("preloader");
+        if (preloader) {
+            setTimeout(() => {
+                preloader.classList.add("hidden");
+                setTimeout(() => {
+                    if (preloader.parentNode) {
+                        preloader.remove();
+                    }
+                }, 300);
+            }, 1000);
+        }
+    });
+
+    // Inicialização
+    async function inicializar() {
+        await carregarPerfil();
+    }
+
+    inicializar();
+});
+</script>
+<script src="migracao.js"></script>
+
+</body>
+</html>

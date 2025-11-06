@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calendário de Agendamentos - Agendamento+</title>
+  
+  <!-- Meta tags para PWA e responsividade -->
+  <meta name="theme-color" content="#007bff">
+  <meta name="apple-mobile-web-app-status-bar-style" content="#007bff">
+  <meta name="msapplication-navbutton-color" content="#007bff">
+  
+  <!-- CSS do Header -->
+  <link rel="stylesheet" href="header.css">
+  
+  <style>
+    /* ========================
+       TEMA CLARO/ESCURO - OTIMIZADO
+    ======================== */
+    :root {
+      --bg-color: #f4f4f4;
+      --text-color: #333;
+      --card-bg: #fff;
+      --primary-color: #007bff;
+      --secondary-color: #6c757d;
+      --success-color: #28a745;
+      --warning-color: #ffc107;
+      --danger-color: #dc3545;
+      --info-color: #17a2b8;
+      --shadow: 0 2px 10px rgba(0,0,0,0.1);
+      --border-radius: 12px;
+      --transition: all 0.3s ease;
+    }
+    
+    [data-theme="dark"] {
+      --bg-color: #1e1e1e;
+      --text-color: #f4f4f4;
+      --card-bg: #2a2a2a;
+      --primary-color: #0d6efd;
+      --secondary-color: #5a6268;
+      --success-color: #218838;
+      --warning-color: #e0a800;
+      --danger-color: #c82333;
+      --info-color: #138496;
+      --shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+
+    /* ========================
+       RESET E BASE RESPONSIVA
+    ======================== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.6;
+      transition: var(--transition);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    /* ========================
+       MAIN CONTENT RESPONSIVO
+    ======================== */
+    .main-content {
+      flex: 1;
+      padding: 2rem 0;
+    }
+
+    .section {
+      background: var(--card-bg);
+      padding: clamp(1.5rem, 4vw, 2rem);
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 1.5rem;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 2rem;
+      font-size: clamp(1.5rem, 5vw, 2rem);
+      color: var(--text-color);
+      font-weight: 700;
+    }
+
+    /* ========================
+       PAGE HEADER
+    ======================== */
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    /* ========================
+       BOTÕES
+    ======================== */
+    .btn {
+      padding: clamp(0.875rem, 2.5vw, 1rem) clamp(1rem, 3vw, 1.25rem);
+      border: none;
+      border-radius: var(--border-radius);
+      font-size: clamp(0.875rem, 2.5vw, 1rem);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary {
+      background-color: var(--primary-color);
+      color: white;
+    }
+
+    .btn-success {
+      background-color: var(--success-color);
+      color: white;
+    }
+
+    .btn-secondary {
+      background-color: var(--secondary-color);
+      color: white;
+    }
+
+    .btn-danger {
+      background-color: var(--danger-color);
+      color: white;
+    }
+
+    .btn-warning {
+      background-color: var(--warning-color);
+      color: black;
+    }
+
+    .btn-sm {
+      padding: clamp(0.5rem, 1.5vw, 0.75rem) clamp(0.75rem, 2vw, 1rem);
+      font-size: clamp(0.75rem, 2vw, 0.875rem);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      opacity: 0.9;
+    }
+
+    .btn-icon {
+      font-size: 1.2em;
+    }
+
+    /* ========================
+       CALENDÁRIO
+    ======================== */
+    .calendar-container {
+      background: var(--card-bg);
+      padding: clamp(1.25rem, 3vw, 1.5rem);
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 1.5rem;
+    }
+
+    .calendar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .calendar-nav {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .calendar-title {
+      font-size: clamp(1.25rem, 4vw, 1.5rem);
+      font-weight: 700;
+      color: var(--text-color);
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 1px;
+      background-color: #ddd;
+      border-radius: var(--border-radius);
+      overflow: hidden;
+    }
+
+    [data-theme="dark"] .calendar-grid {
+      background-color: #444;
+    }
+
+    .calendar-day-header {
+      background-color: var(--primary-color);
+      color: white;
+      padding: 0.75rem;
+      text-align: center;
+      font-weight: 600;
+      font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+    }
+
+    .calendar-day {
+      background-color: var(--card-bg);
+      min-height: clamp(80px, 15vw, 100px);
+      padding: 0.5rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+      border: 1px solid transparent;
+    }
+
+    .calendar-day:hover {
+      background-color: rgba(0, 123, 255, 0.05);
+    }
+
+    .calendar-day.other-month {
+      color: #aaa;
+      background-color: rgba(0, 0, 0, 0.05);
+    }
+
+    [data-theme="dark"] .calendar-day.other-month {
+      color: #777;
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+
+    .calendar-day.selected {
+      border: 2px solid var(--primary-color);
+      background-color: rgba(0, 123, 255, 0.1);
+    }
+
+    .calendar-day.today {
+      background-color: rgba(40, 167, 69, 0.1);
+    }
+
+    .calendar-day-number {
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+      font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+    }
+
+    .calendar-events {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      max-height: clamp(50px, 10vw, 70px);
+      overflow-y: auto;
+    }
+
+    .calendar-event {
+      font-size: clamp(0.6rem, 1.8vw, 0.7rem);
+      padding: 2px 4px;
+      border-radius: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: pointer;
+    }
+
+    .event-confirmado {
+      background-color: var(--success-color);
+      color: white;
+    }
+
+    .event-pendente {
+      background-color: var(--warning-color);
+      color: black;
+    }
+
+    .event-cancelado {
+      background-color: var(--danger-color);
+      color: white;
+      text-decoration: line-through;
+    }
+
+    /* ========================
+       VISUALIZAÇÃO DIÁRIA
+    ======================== */
+    .day-view-container {
+      background: var(--card-bg);
+      padding: clamp(1.25rem, 3vw, 1.5rem);
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 1.5rem;
+    }
+
+    .day-view-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .day-view-title {
+      font-size: clamp(1.25rem, 4vw, 1.5rem);
+      font-weight: 700;
+      color: var(--text-color);
+    }
+
+    .day-schedule {
+      display: grid;
+      grid-template-columns: clamp(60px, 10vw, 80px) 1fr;
+      gap: 1rem;
+    }
+
+    .time-slots {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .time-slot {
+      height: clamp(50px, 10vw, 60px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid #ddd;
+      font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+      font-weight: 600;
+      color: var(--secondary-color);
+    }
+
+    [data-theme="dark"] .time-slot {
+      border-bottom-color: #444;
+    }
+
+    .appointments-container {
+      position: relative;
+      min-height: clamp(600px, 100vw, 720px); /* 12 horas * 60px */
+    }
+
+    .appointment-slot {
+      position: absolute;
+      width: 100%;
+      border-radius: var(--border-radius);
+      padding: 0.5rem;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border-left: 4px solid;
+      overflow: hidden;
+    }
+
+    .appointment-slot:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .appointment-slot.confirmado {
+      background-color: rgba(40, 167, 69, 0.1);
+      border-left-color: var(--success-color);
+    }
+
+    .appointment-slot.pendente {
+      background-color: rgba(255, 193, 7, 0.1);
+      border-left-color: var(--warning-color);
+    }
+
+    .appointment-slot.cancelado {
+      background-color: rgba(220, 53, 69, 0.1);
+      border-left-color: var(--danger-color);
+      opacity: 0.6;
+    }
+
+    .appointment-time {
+      font-size: clamp(0.7rem, 2vw, 0.8rem);
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .appointment-client {
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+      font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+    }
+
+    .appointment-service {
+      font-size: clamp(0.7rem, 2vw, 0.8rem);
+      color: var(--secondary-color);
+    }
+
+    /* ========================
+       QUICK ACTIONS
+    ======================== */
+    .quick-actions {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .quick-action-btn {
+      flex: 1;
+      min-width: 120px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: var(--card-bg);
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+    }
+
+    .quick-action-btn:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary-color);
+    }
+
+    .quick-action-icon {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .quick-action-text {
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    /* ========================
+       MODAL
+    ======================== */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      padding: clamp(1rem, 3vw, 1.5rem);
+    }
+
+    .modal-content {
+      background: var(--card-bg);
+      padding: clamp(1.5rem, 4vw, 2rem);
+      border-radius: var(--border-radius);
+      width: 100%;
+      max-width: min(600px, 95vw);
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: clamp(0.75rem, 2vw, 1rem);
+      right: clamp(0.75rem, 2vw, 1rem);
+      background: none;
+      border: none;
+      font-size: clamp(1.25rem, 4vw, 1.5rem);
+      cursor: pointer;
+      color: var(--text-color);
+      padding: 0.25rem;
+    }
+
+    .form-group {
+      margin-bottom: clamp(1rem, 3vw, 1.25rem);
+    }
+
+    .form-actions {
+      display: flex;
+      gap: clamp(0.5rem, 1.5vw, 0.75rem);
+      justify-content: flex-end;
+      margin-top: clamp(1.5rem, 4vw, 2rem);
+      flex-wrap: wrap;
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: clamp(0.5rem, 1.5vw, 0.75rem);
+      font-weight: 600;
+      color: var(--text-color);
+      font-size: clamp(0.875rem, 2.5vw, 1rem);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: clamp(0.75rem, 2vw, 1rem);
+      border-radius: var(--border-radius);
+      border: 2px solid #ddd;
+      font-size: clamp(0.875rem, 2.5vw, 1rem);
+      background: var(--card-bg);
+      color: var(--text-color);
+      transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(0,123,255,0.1);
+    }
+
+    /* ========================
+       FOOTER RESPONSIVO
+    ======================== */
+    .footer {
+      background: var(--card-bg);
+      padding: 2rem 0 1rem;
+      text-align: center;
+      font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+      margin-top: auto;
+      width: 100%;
+      box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .footer-content {
+        grid-template-columns: 1fr auto auto;
+        align-items: center;
+        text-align: left;
+      }
+    }
+
+    .footer-brand {
+      text-align: center;
+    }
+
+    @media (min-width: 768px) {
+      .footer-brand {
+        text-align: left;
+      }
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    @media (min-width: 768px) {
+      .footer-nav {
+        justify-content: flex-start;
+      }
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    @media (min-width: 768px) {
+      .footer-social {
+        justify-content: flex-end;
+      }
+    }
+
+    .footer-nav a,
+    .footer-social a {
+      color: var(--primary-color);
+      text-decoration: none;
+      transition: color 0.3s ease;
+      font-weight: 500;
+    }
+
+    .footer-nav a:hover,
+    .footer-social a:hover {
+      text-decoration: underline;
+      color: #0056b3;
+    }
+
+    .footer-copy {
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #ddd;
+      color: var(--secondary-color);
+    }
+
+    [data-theme="dark"] .footer-copy {
+      border-top-color: #444;
+    }
+
+    /* ========================
+       PRELOADER OTIMIZADO
+    ======================== */
+    #preloader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg-color);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    #preloader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .preloader-logo {
+      font-size: clamp(1.5rem, 8vw, 2.5rem);
+      font-weight: 700;
+      color: var(--primary-color);
+      animation: pulse 1.2s infinite ease-in-out;
+      margin-bottom: 1rem;
+    }
+
+    .preloader-text {
+      color: var(--secondary-color);
+      font-size: clamp(0.9rem, 3vw, 1rem);
+      text-align: center;
+    }
+
+    @keyframes pulse {
+      0%, 100% { 
+        opacity: 0.7; 
+        transform: scale(1); 
+      }
+      50% { 
+        opacity: 1; 
+        transform: scale(1.05); 
+      }
+    }
+
+    /* ========================
+       BREAKPOINTS ESPECÍFICOS
+    ======================== */
+    
+    /* Mobile Small (até 360px) */
+    @media (max-width: 360px) {
+      .container {
+        width: 95%;
+        padding: 0 0.5rem;
+      }
+      
+      .section {
+        padding: 1.25rem;
+        margin-bottom: 1rem;
+      }
+      
+      .calendar-day {
+        min-height: 70px;
+        padding: 0.25rem;
+      }
+      
+      .calendar-event {
+        font-size: 0.6rem;
+      }
+      
+      .quick-actions {
+        gap: 0.5rem;
+      }
+      
+      .quick-action-btn {
+        min-width: 100px;
+        padding: 0.75rem;
+      }
+    }
+
+    /* Mobile (até 480px) */
+    @media (max-width: 480px) {
+      .page-header {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      
+      .btn {
+        width: 100%;
+      }
+      
+      .calendar-header {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      
+      .calendar-nav {
+        justify-content: center;
+      }
+      
+      .day-view-header {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      
+      .day-schedule {
+        grid-template-columns: 50px 1fr;
+      }
+      
+      .quick-actions {
+        flex-direction: column;
+      }
+    }
+
+    /* Tablet (768px a 1024px) */
+    @media (min-width: 768px) and (max-width: 1024px) {
+      .calendar-grid {
+        grid-template-columns: repeat(7, 1fr);
+      }
+    }
+
+    /* ========================
+       ACESSIBILIDADE
+    ======================== */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Foco visível para acessibilidade */
+    .btn:focus-visible,
+    .form-control:focus-visible,
+    .modal-close:focus-visible,
+    .nav-link:focus-visible {
+      outline: 3px solid var(--primary-color);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Preloader -->
+<div id="preloader">
+  <div class="preloader-logo">Agendamentos</div>
+  <div class="preloader-text">Carregando agendamentos...</div>
+</div>
+
+<!-- Header será inserido automaticamente aqui -->
+
+<main class="main-content container">
+  <section class="section">
+    <div class="page-header">
+      <h1 class="section-title">Calendário de Agendamentos</h1>
+      <button id="btnNovoAgendamento" class="btn btn-success">
+        <span class="btn-icon">+</span> Novo Agendamento
+      </button>
+    </div>
+
+    <!-- Ações Rápidas -->
+    <div class="quick-actions">
+      <div class="quick-action-btn" onclick="abrirModalAgendamento()">
+        <div class="quick-action-icon">📅</div>
+        <div class="quick-action-text">Agendar</div>
+      </div>
+      <div class="quick-action-btn" onclick="filtrarPorStatus('hoje')">
+        <div class="quick-action-icon">📌</div>
+        <div class="quick-action-text">Hoje</div>
+      </div>
+      <div class="quick-action-btn" onclick="filtrarPorStatus('pendente')">
+        <div class="quick-action-icon">⏳</div>
+        <div class="quick-action-text">Pendentes</div>
+      </div>
+      <div class="quick-action-btn" onclick="filtrarPorStatus('confirmado')">
+        <div class="quick-action-icon">✅</div>
+        <div class="quick-action-text">Confirmados</div>
+      </div>
+    </div>
+
+    <!-- Calendário -->
+    <div class="calendar-container">
+      <div class="calendar-header">
+        <div class="calendar-nav">
+          <button class="btn btn-secondary" id="prevMonth">
+            <span class="btn-icon">‹</span> Mês Anterior
+          </button>
+          <button class="btn btn-secondary" id="todayBtn">Hoje</button>
+          <button class="btn btn-secondary" id="nextMonth">
+            Próximo Mês <span class="btn-icon">›</span>
+          </button>
+        </div>
+        <h2 class="calendar-title" id="calendarTitle">Mês Ano</h2>
+        <div class="view-toggle">
+          <button class="btn btn-primary" id="toggleView">Visualização Diária</button>
+        </div>
+      </div>
+      <div class="calendar-grid" id="calendarGrid">
+        <!-- Dias da semana -->
+        <div class="calendar-day-header">Dom</div>
+        <div class="calendar-day-header">Seg</div>
+        <div class="calendar-day-header">Ter</div>
+        <div class="calendar-day-header">Qua</div>
+        <div class="calendar-day-header">Qui</div>
+        <div class="calendar-day-header">Sex</div>
+        <div class="calendar-day-header">Sáb</div>
+        <!-- Dias do mês serão gerados pelo JavaScript -->
+      </div>
+    </div>
+
+    <!-- Visualização Diária -->
+    <div class="day-view-container" id="dayViewContainer" style="display: none;">
+      <div class="day-view-header">
+        <h2 class="day-view-title" id="dayViewTitle">Dia, DD/MM/AAAA</h2>
+        <button class="btn btn-success" id="btnAddToDay">
+          <span class="btn-icon">+</span> Adicionar Agendamento
+        </button>
+      </div>
+      <div class="day-schedule">
+        <div class="time-slots" id="timeSlots">
+          <!-- Horários serão gerados pelo JavaScript -->
+        </div>
+        <div class="appointments-container" id="appointmentsContainer">
+          <!-- Agendamentos serão posicionados pelo JavaScript -->
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Modal Editar Agendamento -->
+<div class="modal" id="modalAgendamento" aria-hidden="true" aria-labelledby="modalTitulo">
+  <div class="modal-content">
+    <button class="modal-close" onclick="fecharModalAgendamento()" aria-label="Fechar modal">&times;</button>
+    <h2 id="modalTitulo">Novo Agendamento</h2>
+    <form id="formAgendamento">
+      <div class="form-group">
+        <label for="editCliente" class="form-label">Cliente</label>
+        <input type="text" id="editCliente" class="form-control" required>
+      </div>
+      <div class="form-group">
+        <label for="editServico" class="form-label">Serviço</label>
+        <select id="editServico" class="form-control" required>
+          <option value="">Selecione um serviço</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="editValor" class="form-label">Valor (R$)</label>
+        <input type="number" id="editValor" class="form-control" step="0.01" min="0" required>
+      </div>
+      <div class="form-group">
+        <label for="editData" class="form-label">Data</label>
+        <input type="date" id="editData" class="form-control" required>
+      </div>
+      <div class="form-group">
+        <label for="editHora" class="form-label">Hora</label>
+        <input type="time" id="editHora" class="form-control" required>
+      </div>
+      <div class="form-group">
+        <label for="editDuracao" class="form-label">Duração (minutos)</label>
+        <input type="number" id="editDuracao" class="form-control" min="15" step="15" value="60" required>
+      </div>
+      <div class="form-group">
+        <label for="editStatus" class="form-label">Status</label>
+        <select id="editStatus" class="form-control" required>
+          <option value="confirmado">Confirmado</option>
+          <option value="pendente">Pendente</option>
+          <option value="cancelado">Cancelado</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="editObservacoes" class="form-label">Observações</label>
+        <textarea id="editObservacoes" class="form-control" rows="3"></textarea>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-success">Salvar Agendamento</button>
+        <button type="button" class="btn btn-secondary" onclick="fecharModalAgendamento()">Cancelar</button>
+        <button type="button" class="btn btn-danger" id="btnExcluirAgendamento" style="display: none;">Excluir</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container footer-content">
+    <div class="footer-brand">
+      <a href="#" class="logo">Agendamento+</a>
+      <p>Sistema de Agendamento Online</p>
+    </div>
+    <nav class="footer-nav">
+      <a href="dashboard.html" class="nav-link">Dashboard</a>
+      <a href="serviços.html" class="nav-link">Serviços</a>
+      <a href="agendamento.html" class="nav-link">Agendamentos</a>
+      <a href="clientes.html" class="nav-link">Clientes</a>
+      <a href="perfil.html" class="nav-link">Perfil</a>
+    </nav>
+    <div class="footer-social">
+      <a href="https://www.instagram.com/pauloryantomaz/" target="_blank" class="footer-link">Instagram</a>
+      <a href="https://wa.me/5561985825956" target="_blank" class="footer-link">WhatsApp</a>
+    </div>
+  </div>
+  <div class="footer-copy">
+    <p>&copy; 2025 Agendamento+. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<script src="header.js"></script>
+<script>
+// GERENCIAMENTO DE AGENDAMENTOS
+document.addEventListener('DOMContentLoaded', function() {
+  const modalAgendamento = document.getElementById('modalAgendamento');
+  const formAgendamento = document.getElementById('formAgendamento');
+  const btnNovoAgendamento = document.getElementById('btnNovoAgendamento');
+  const btnAddToDay = document.getElementById('btnAddToDay');
+  const btnExcluirAgendamento = document.getElementById('btnExcluirAgendamento');
+  const toggleView = document.getElementById('toggleView');
+  const dayViewContainer = document.getElementById('dayViewContainer');
+  const calendarGrid = document.getElementById('calendarGrid');
+  const calendarTitle = document.getElementById('calendarTitle');
+  const dayViewTitle = document.getElementById('dayViewTitle');
+  const appointmentsContainer = document.getElementById('appointmentsContainer');
+  const timeSlots = document.getElementById('timeSlots');
+
+  // =====================
+  // GERENCIAMENTO DE AGENDAMENTOS
+  // =====================
+  let agendamentos = JSON.parse(localStorage.getItem('agendamentos')) || [];
+  let agendamentoEditando = null;
+  let currentDate = new Date();
+  let selectedDate = new Date();
+  let isDayView = false;
+
+  // Inicializar calendário
+  function inicializarCalendario() {
+    atualizarCalendario();
+    criarTimeSlots();
+    
+    // Event listeners para navegação do calendário
+    document.getElementById('prevMonth').addEventListener('click', () => {
+      currentDate.setMonth(currentDate.getMonth() - 1);
+      atualizarCalendario();
+    });
+    
+    document.getElementById('nextMonth').addEventListener('click', () => {
+      currentDate.setMonth(currentDate.getMonth() + 1);
+      atualizarCalendario();
+    });
+    
+    document.getElementById('todayBtn').addEventListener('click', () => {
+      currentDate = new Date();
+      selectedDate = new Date();
+      atualizarCalendario();
+      if (isDayView) {
+        mostrarVisualizacaoDiaria(selectedDate);
+      }
+    });
+    
+    // Alternar entre visualizações
+    toggleView.addEventListener('click', () => {
+      isDayView = !isDayView;
+      if (isDayView) {
+        toggleView.textContent = 'Visualização Mensal';
+        dayViewContainer.style.display = 'block';
+        mostrarVisualizacaoDiaria(selectedDate);
+      } else {
+        toggleView.textContent = 'Visualização Diária';
+        dayViewContainer.style.display = 'none';
+      }
+    });
+    
+    // Adicionar agendamento para o dia selecionado
+    btnAddToDay.addEventListener('click', () => {
+      abrirModalAgendamento(null, selectedDate);
+    });
+  }
+
+  // Atualizar visualização do calendário
+  function atualizarCalendario() {
+    const year = currentDate.getFullYear();
+    const month = currentDate.getMonth();
+    
+    // Atualizar título do calendário
+    const monthNames = [
+      'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
+      'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'
+    ];
+    calendarTitle.textContent = `${monthNames[month]} ${year}`;
+    
+    // Limpar grade do calendário (mantendo cabeçalhos)
+    while (calendarGrid.children.length > 7) {
+      calendarGrid.removeChild(calendarGrid.lastChild);
+    }
+    
+    // Primeiro dia do mês
+    const firstDay = new Date(year, month, 1);
+    // Último dia do mês
+    const lastDay = new Date(year, month + 1, 0);
+    // Dia da semana do primeiro dia (0 = Domingo, 6 = Sábado)
+    const firstDayOfWeek = firstDay.getDay();
+    
+    // Adicionar dias do mês anterior (se necessário)
+    const prevMonthLastDay = new Date(year, month, 0).getDate();
+    for (let i = firstDayOfWeek - 1; i >= 0; i--) {
+      const dayElement = criarDiaCalendario(
+        new Date(year, month - 1, prevMonthLastDay - i),
+        true
+      );
+      calendarGrid.appendChild(dayElement);
+    }
+    
+    // Adicionar dias do mês atual
+    for (let day = 1; day <= lastDay.getDate(); day++) {
+      const date = new Date(year, month, day);
+      const dayElement = criarDiaCalendario(date, false);
+      calendarGrid.appendChild(dayElement);
+    }
+    
+    // Adicionar dias do próximo mês (se necessário)
+    const totalCells = 42; // 6 semanas * 7 dias
+    const daysAdded = firstDayOfWeek + lastDay.getDate();
+    const nextMonthDays = totalCells - daysAdded;
+    
+    for (let day = 1; day <= nextMonthDays; day++) {
+      const dayElement = criarDiaCalendario(
+        new Date(year, month + 1, day),
+        true
+      );
+      calendarGrid.appendChild(dayElement);
+    }
+    
+    // Destacar dia selecionado
+    destacarDiaSelecionado();
+  }
+
+  // Criar elemento de dia para o calendário
+  function criarDiaCalendario(date, isOtherMonth) {
+    const dayElement = document.createElement('div');
+    dayElement.className = 'calendar-day';
+    if (isOtherMonth) dayElement.classList.add('other-month');
+    
+    // Verificar se é hoje
+    const today = new Date();
+    if (
+      date.getDate() === today.getDate() &&
+      date.getMonth() === today.getMonth() &&
+      date.getFullYear() === today.getFullYear()
+    ) {
+      dayElement.classList.add('today');
+    }
+    
+    // Verificar se é o dia selecionado
+    if (
+      date.getDate() === selectedDate.getDate() &&
+      date.getMonth() === selectedDate.getMonth() &&
+      date.getFullYear() === selectedDate.getFullYear()
+    ) {
+      dayElement.classList.add('selected');
+    }
+    
+    // Adicionar número do dia
+    const dayNumber = document.createElement('div');
+    dayNumber.className = 'calendar-day-number';
+    dayNumber.textContent = date.getDate();
+    dayElement.appendChild(dayNumber);
+    
+    // Adicionar eventos do dia
+    const eventsContainer = document.createElement('div');
+    eventsContainer.className = 'calendar-events';
+    
+    const dayAgendamentos = agendamentos.filter(agendamento => {
+      const agendamentoDate = new Date(agendamento.data);
+      return (
+        agendamentoDate.getDate() === date.getDate() &&
+        agendamentoDate.getMonth() === date.getMonth() &&
+        agendamentoDate.getFullYear() === date.getFullYear()
+      );
+    });
+    
+    // Mostrar até 3 eventos
+    dayAgendamentos.slice(0, 3).forEach(agendamento => {
+      const eventElement = document.createElement('div');
+      eventElement.className = `calendar-event event-${agendamento.status}`;
+      eventElement.textContent = `${agendamento.hora} - ${agendamento.cliente}`;
+      eventElement.title = `${agendamento.cliente} - ${agendamento.servico} (${agendamento.status})`;
+      eventsContainer.appendChild(eventElement);
+    });
+    
+    // Mostrar contador se houver mais eventos
+    if (dayAgendamentos.length > 3) {
+      const moreEvents = document.createElement('div');
+      moreEvents.className = 'calendar-event';
+      moreEvents.textContent = `+${dayAgendamentos.length - 3} mais`;
+      eventsContainer.appendChild(moreEvents);
+    }
+    
+    dayElement.appendChild(eventsContainer);
+    
+    // Adicionar evento de clique
+    dayElement.addEventListener('click', () => {
+      selecionarDia(date);
+    });
+    
+    return dayElement;
+  }
+
+  // Selecionar um dia no calendário
+  function selecionarDia(date) {
+    selectedDate = date;
+    
+    // Atualizar visualização do calendário
+    destacarDiaSelecionado();
+    
+    // Se estiver na visualização diária, atualizar a visualização
+    if (isDayView) {
+      mostrarVisualizacaoDiaria(date);
+    }
+  }
+
+  // Destacar dia selecionado no calendário
+  function destacarDiaSelecionado() {
+    const days = document.querySelectorAll('.calendar-day');
+    days.forEach(day => {
+      day.classList.remove('selected');
+    });
+    
+    const selectedDayElement = Array.from(days).find(day => {
+      const dayNumber = parseInt(day.querySelector('.calendar-day-number').textContent);
+      const isOtherMonth = day.classList.contains('other-month');
+      
+      if (isOtherMonth) {
+        // Para dias de outros meses, precisamos verificar o mês e ano
+        const dayIndex = Array.from(days).indexOf(day);
+        const firstDayOfWeek = new Date(
+          currentDate.getFullYear(),
+          currentDate.getMonth(),
+          1
+        ).getDay();
+        
+        if (dayIndex < firstDayOfWeek) {
+          // Dia do mês anterior
+          const prevMonth = new Date(
+            currentDate.getFullYear(),
+            currentDate.getMonth() - 1,
+            1
+          );
+          const prevMonthLastDay = new Date(
+            prevMonth.getFullYear(),
+            prevMonth.getMonth() + 1,
+            0
+          ).getDate();
+          
+          const actualDay = prevMonthLastDay - (firstDayOfWeek - dayIndex - 1);
+          return (
+            actualDay === selectedDate.getDate() &&
+            prevMonth.getMonth() === selectedDate.getMonth() &&
+            prevMonth.getFullYear() === selectedDate.getFullYear()
+          );
+        } else {
+          // Dia do próximo mês
+          const daysInMonth = new Date(
+            currentDate.getFullYear(),
+            currentDate.getMonth() + 1,
+            0
+          ).getDate();
+          const nextMonthDay = dayIndex - firstDayOfWeek - daysInMonth + 1;
+          return (
+            nextMonthDay === selectedDate.getDate() &&
+            currentDate.getMonth() + 1 === selectedDate.getMonth() &&
+            currentDate.getFullYear() === selectedDate.getFullYear()
+          );
+        }
+      } else {
+        // Dia do mês atual
+        return (
+          dayNumber === selectedDate.getDate() &&
+          currentDate.getMonth() === selectedDate.getMonth() &&
+          currentDate.getFullYear() === selectedDate.getFullYear()
+        );
+      }
+    });
+    
+    if (selectedDayElement) {
+      selectedDayElement.classList.add('selected');
+    }
+  }
+
+  // Criar slots de tempo para visualização diária
+  function criarTimeSlots() {
+    timeSlots.innerHTML = '';
+    
+    for (let hour = 8; hour <= 20; hour++) {
+      const timeSlot = document.createElement('div');
+      timeSlot.className = 'time-slot';
+      timeSlot.textContent = `${hour.toString().padStart(2, '0')}:00`;
+      timeSlots.appendChild(timeSlot);
+    }
+  }
+
+  // Mostrar visualização diária
+  function mostrarVisualizacaoDiaria(date) {
+    // Atualizar título
+    const dayNames = [
+      'Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira',
+      'Quinta-feira', 'Sexta-feira', 'Sábado'
+    ];
+    const dayName = dayNames[date.getDay()];
+    const formattedDate = `${date.getDate().toString().padStart(2, '0')}/${(date.getMonth() + 1).toString().padStart(2, '0')}/${date.getFullYear()}`;
+    dayViewTitle.textContent = `${dayName}, ${formattedDate}`;
+    
+    // Limpar container de agendamentos
+    appointmentsContainer.innerHTML = '';
+    
+    // Obter agendamentos do dia
+    const dayAgendamentos = agendamentos.filter(agendamento => {
+      const agendamentoDate = new Date(agendamento.data);
+      return (
+        agendamentoDate.getDate() === date.getDate() &&
+        agendamentoDate.getMonth() === date.getMonth() &&
+        agendamentoDate.getFullYear() === date.getFullYear()
+      );
+    });
+    
+    // Adicionar agendamentos ao container
+    dayAgendamentos.forEach((agendamento, index) => {
+      const appointmentElement = criarElementoAgendamento(agendamento, index);
+      appointmentsContainer.appendChild(appointmentElement);
+    });
+  }
+
+  // Criar elemento de agendamento para visualização diária
+  function criarElementoAgendamento(agendamento, index) {
+    const appointmentElement = document.createElement('div');
+    appointmentElement.className = `appointment-slot ${agendamento.status}`;
+    
+    // Calcular posição e altura baseada na hora e duração
+    const [hours, minutes] = agendamento.hora.split(':').map(Number);
+    const startMinutes = hours * 60 + minutes;
+    const duration = agendamento.duracao || 60; // Duração padrão de 60 minutos
+    const top = ((startMinutes - 8 * 60) / 60) * 60; // 8:00 é o início
+    const height = (duration / 60) * 60;
+    
+    appointmentElement.style.top = `${top}px`;
+    appointmentElement.style.height = `${height}px`;
+    
+    // Conteúdo do agendamento
+    appointmentElement.innerHTML = `
+      <div class="appointment-time">${agendamento.hora} - ${calcularHoraTermino(agendamento.hora, duration)}</div>
+      <div class="appointment-client">${agendamento.cliente}</div>
+      <div class="appointment-service">${agendamento.servico} - R$ ${agendamento.valor.toFixed(2)}</div>
+    `;
+    
+    // Adicionar evento de clique para editar
+    appointmentElement.addEventListener('click', () => {
+      editarAgendamento(index);
+    });
+    
+    return appointmentElement;
+  }
+
+  // Calcular hora de término com base na hora de início e duração
+  function calcularHoraTermino(horaInicio, duracao) {
+    const [hours, minutes] = horaInicio.split(':').map(Number);
+    const totalMinutes = hours * 60 + minutes + duracao;
+    const endHours = Math.floor(totalMinutes / 60);
+    const endMinutes = totalMinutes % 60;
+    return `${endHours.toString().padStart(2, '0')}:${endMinutes.toString().padStart(2, '0')}`;
+  }
+
+  // Funções de filtro para ações rápidas
+  window.filtrarPorStatus = function(status) {
+    if (status === 'hoje') {
+      currentDate = new Date();
+      selectedDate = new Date();
+      atualizarCalendario();
+      if (isDayView) {
+        mostrarVisualizacaoDiaria(selectedDate);
+      }
+    } else {
+      // Aqui você pode implementar a lógica para filtrar por status específico
+      alert(`Filtrando por: ${status}`);
+    }
+  };
+
+  function carregarAgendamentos() {
+    atualizarCalendario();
+    if (isDayView) {
+      mostrarVisualizacaoDiaria(selectedDate);
+    }
+    carregarServicos();
+  }
+
+  function carregarServicos() {
+    const editServico = document.getElementById('editServico');
+    const servicos = JSON.parse(localStorage.getItem('servicos')) || [];
+    
+    // Limpar select
+    editServico.innerHTML = '<option value="">Selecione um serviço</option>';
+    
+    // Popular select
+    servicos.forEach(servico => {
+      const option = document.createElement('option');
+      option.value = servico.nome;
+      option.textContent = servico.nome;
+      option.dataset.valor = servico.valor;
+      editServico.appendChild(option);
+    });
+
+    // Atualizar valor quando serviço for selecionado
+    editServico.addEventListener('change', function() {
+      const selectedOption = this.options[this.selectedIndex];
+      if (selectedOption.dataset.valor) {
+        document.getElementById('editValor').value = selectedOption.dataset.valor;
+      }
+    });
+  }
+
+  // Modal functions
+  window.abrirModalAgendamento = function(editarIndex = null, dataPredefinida = null) {
+    agendamentoEditando = editarIndex;
+    const modalTitulo = document.getElementById('modalTitulo');
+    
+    if (editarIndex !== null) {
+      modalTitulo.textContent = 'Editar Agendamento';
+      const agendamento = agendamentos[editarIndex];
+      document.getElementById('editCliente').value = agendamento.cliente;
+      document.getElementById('editServico').value = agendamento.servico;
+      document.getElementById('editValor').value = agendamento.valor;
+      document.getElementById('editData').value = agendamento.data;
+      document.getElementById('editHora').value = agendamento.hora;
+      document.getElementById('editDuracao').value = agendamento.duracao || 60;
+      document.getElementById('editStatus').value = agendamento.status;
+      document.getElementById('editObservacoes').value = agendamento.observacoes || '';
+      
+      // Mostrar botão de excluir
+      btnExcluirAgendamento.style.display = 'inline-block';
+    } else {
+      modalTitulo.textContent = 'Novo Agendamento';
+      // Limpar campos para novo agendamento
+      document.getElementById('editCliente').value = '';
+      document.getElementById('editServico').value = '';
+      document.getElementById('editValor').value = '';
+      document.getElementById('editData').value = dataPredefinida 
+        ? dataPredefinida.toISOString().split('T')[0] 
+        : selectedDate.toISOString().split('T')[0];
+      document.getElementById('editHora').value = '09:00';
+      document.getElementById('editDuracao').value = 60;
+      document.getElementById('editStatus').value = 'pendente';
+      document.getElementById('editObservacoes').value = '';
+      
+      // Ocultar botão de excluir
+      btnExcluirAgendamento.style.display = 'none';
+    }
+    
+    modalAgendamento.style.display = 'flex';
+  };
+
+  window.fecharModalAgendamento = function() {
+    modalAgendamento.style.display = 'none';
+    agendamentoEditando = null;
+    formAgendamento.reset();
+  };
+
+  // Form submission
+  formAgendamento.addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const agendamento = {
+      id: agendamentoEditando !== null ? agendamentos[agendamentoEditando].id : Date.now(),
+      cliente: document.getElementById('editCliente').value,
+      servico: document.getElementById('editServico').value,
+      valor: parseFloat(document.getElementById('editValor').value),
+      data: document.getElementById('editData').value,
+      hora: document.getElementById('editHora').value,
+      duracao: parseInt(document.getElementById('editDuracao').value),
+      status: document.getElementById('editStatus').value,
+      observacoes: document.getElementById('editObservacoes').value,
+      dataCriacao: agendamentoEditando !== null ? agendamentos[agendamentoEditando].dataCriacao : new Date().toISOString()
+    };
+
+    if (agendamentoEditando !== null) {
+      // Editar agendamento existente
+      agendamentos[agendamentoEditando] = agendamento;
+    } else {
+      // Adicionar novo agendamento
+      agendamentos.push(agendamento);
+    }
+
+    localStorage.setItem('agendamentos', JSON.stringify(agendamentos));
+    carregarAgendamentos();
+    fecharModalAgendamento();
+    
+    alert(agendamentoEditando !== null ? 'Agendamento atualizado com sucesso!' : 'Agendamento criado com sucesso!');
+  });
+
+  // Excluir agendamento
+  btnExcluirAgendamento.addEventListener('click', function() {
+    if (agendamentoEditando !== null && confirm('Tem certeza que deseja excluir este agendamento?')) {
+      agendamentos.splice(agendamentoEditando, 1);
+      localStorage.setItem('agendamentos', JSON.stringify(agendamentos));
+      carregarAgendamentos();
+      fecharModalAgendamento();
+      alert('Agendamento excluído com sucesso!');
+    }
+  });
+
+  window.editarAgendamento = function(index) {
+    abrirModalAgendamento(index);
+  };
+
+  window.cancelarAgendamento = function(index) {
+    if (confirm('Tem certeza que deseja cancelar este agendamento?')) {
+      agendamentos[index].status = 'cancelado';
+      localStorage.setItem('agendamentos', JSON.stringify(agendamentos));
+      carregarAgendamentos();
+      alert('Agendamento cancelado com sucesso!');
+    }
+  };
+
+  // Novo agendamento via botão
+  btnNovoAgendamento.addEventListener('click', function(e) {
+    e.preventDefault();
+    abrirModalAgendamento();
+  });
+
+  // Fecha modal clicando fora
+  modalAgendamento.addEventListener('click', function(e) {
+    if (e.target === modalAgendamento) fecharModalAgendamento();
+  });
+
+  // =====================
+  // INICIALIZAÇÃO
+  // =====================
+  
+  // Inicializar dados de exemplo se não existirem
+  function inicializarDadosExemplo() {
+    if (agendamentos.length === 0) {
+      const hoje = new Date().toISOString().split('T')[0];
+      const amanha = new Date(Date.now() + 86400000).toISOString().split('T')[0];
+      
+      agendamentos = [
+        {
+          id: 1,
+          cliente: "João Silva",
+          servico: "Corte de Cabelo",
+          valor: 50,
+          data: hoje,
+          hora: "14:00",
+          duracao: 60,
+          status: "confirmado",
+          observacoes: "Cliente prefere cabelo mais curto atrás",
+          dataCriacao: new Date().toISOString()
+        },
+        {
+          id: 2,
+          cliente: "Maria Santos",
+          servico: "Manicure",
+          valor: 30,
+          data: hoje,
+          hora: "10:00",
+          duracao: 45,
+          status: "pendente",
+          observacoes: "",
+          dataCriacao: new Date().toISOString()
+        },
+        {
+          id: 3,
+          cliente: "Pedro Lima",
+          servico: "Barba",
+          valor: 25,
+          data: amanha,
+          hora: "09:00",
+          duracao: 30,
+          status: "confirmado",
+          observacoes: "",
+          dataCriacao: new Date().toISOString()
+        },
+        {
+          id: 4,
+          cliente: "Ana Costa",
+          servico: "Corte e Barba",
+          valor: 70,
+          data: amanha,
+          hora: "11:30",
+          duracao: 90,
+          status: "pendente",
+          observacoes: "Primeira visita",
+          dataCriacao: new Date().toISOString()
+        }
+      ];
+      localStorage.setItem('agendamentos', JSON.stringify(agendamentos));
+    }
+    
+    // Inicializar serviços de exemplo se não existirem
+    let servicos = JSON.parse(localStorage.getItem('servicos')) || [];
+    if (servicos.length === 0) {
+      servicos = [
+        { id: 1, nome: "Corte de Cabelo", valor: 50, duracao: 60 },
+        { id: 2, nome: "Barba", valor: 25, duracao: 30 },
+        { id: 3, nome: "Corte e Barba", valor: 70, duracao: 90 },
+        { id: 4, nome: "Manicure", valor: 30, duracao: 45 },
+        { id: 5, nome: "Pedicure", valor: 35, duracao: 60 }
+      ];
+      localStorage.setItem('servicos', JSON.stringify(servicos));
+    }
+  }
+
+  // Preloader
+  window.addEventListener('load', () => {
+    const preloader = document.getElementById('preloader');
+    const minLoadTime = 1500;
+    const loadStart = Date.now();
+    
+    setTimeout(() => {
+      const loadTime = Date.now() - loadStart;
+      const remainingTime = Math.max(3000 - loadTime, 0);
+      
+      setTimeout(() => {
+        preloader.classList.add('hidden');
+        setTimeout(() => preloader.remove(), 300);
+      }, remainingTime);
+    }, minLoadTime);
+  });
+
+  // Inicializar
+  inicializarDadosExemplo();
+  inicializarCalendario();
+  carregarAgendamentos();
+});
+</script>
+<script src="migracao.js"></script>
+</body>
+</html>
